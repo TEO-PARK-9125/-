@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>모통 로고·아이콘 생성기</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+  body{
+    font-family:'Pretendard',sans-serif;background:#F4EFE9;color:#2B2D42;
+    padding:30px 20px 60px;line-height:1.5;
+  }
+  .wrap{max-width:1100px;margin:0 auto}
+  h1{
+    text-align:center;font-size:34px;font-weight:900;margin-bottom:8px;
+    background:linear-gradient(135deg,#FF7A59,#FFD166);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .lead{text-align:center;color:#6C757D;font-size:14px;margin-bottom:30px}
+  .step{
+    background:white;border-radius:16px;padding:24px 26px;margin-bottom:20px;
+    box-shadow:0 4px 18px rgba(43,45,66,.06);border-left:5px solid #FF7A59;
+  }
+  .step h2{font-size:18px;font-weight:800;margin-bottom:12px;color:#FF7A59}
+  .step p{font-size:14px;color:#2B2D42;line-height:1.7}
+  .step b{color:#FF7A59;font-weight:800}
+  .step code{
+    background:#FFF8F5;padding:2px 8px;border-radius:4px;font-size:13px;
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  .img-row{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;
+    margin-top:20px;
+  }
+  .img-card{
+    background:white;border-radius:16px;padding:18px;text-align:center;
+    box-shadow:0 4px 18px rgba(43,45,66,.06);
+  }
+  .img-card h3{font-size:14px;font-weight:800;color:#FF7A59;margin-bottom:4px}
+  .img-card .subtitle{font-size:11px;color:#6C757D;margin-bottom:12px}
+  .img-card canvas{
+    width:100%;max-width:300px;height:auto;
+    border-radius:10px;border:1px solid #F1E9E2;
+    image-rendering:auto;
+  }
+  .dl-btn{
+    display:inline-block;margin-top:12px;padding:10px 22px;
+    background:linear-gradient(135deg,#FF7A59,#FFD166);
+    color:white;font-weight:800;font-size:13px;
+    border:none;border-radius:100px;cursor:pointer;
+  }
+  .dl-all{
+    display:block;width:100%;margin-top:30px;padding:16px;
+    background:#2B2D42;color:white;font-weight:800;font-size:15px;
+    border:none;border-radius:12px;cursor:pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>🎨 모통 로고·아이콘 생성</h1>
+<p class="lead">로고 시안 A 기반 — 카톡 미리보기 + 폰 홈 아이콘 + 파비콘 한 번에 다운로드</p>
+
+<div class="step">
+  <h2>📌 사용 순서</h2>
+  <p>
+    1. 아래 <b>"전체 한꺼번에 다운로드"</b> 버튼 클릭<br>
+    2. 브라우저에 5개 파일이 다운로드 됨 (다운로드 폴더 확인)<br>
+    3. 다음 5개 파일을 <code>C:\Users\LINE\Downloads\motong-app\</code> 폴더 안에 넣기:<br>
+    &nbsp;&nbsp;• <b>og-image.png</b> — 카톡·페북 공유 미리보기<br>
+    &nbsp;&nbsp;• <b>apple-touch-icon.png</b> — iOS 홈 화면 아이콘<br>
+    &nbsp;&nbsp;• <b>icon-192.png</b> — 안드로이드 PWA 아이콘<br>
+    &nbsp;&nbsp;• <b>icon-maskable.png</b> — 안드로이드 마스크 모드 (적응형)<br>
+    &nbsp;&nbsp;• <b>favicon.png</b> — 브라우저 탭 아이콘<br>
+    4. PWA 다시 설치 (홈 화면에서 기존 앱 삭제 → 브라우저에서 "홈 화면에 추가" 다시)<br>
+    5. 폰 바탕화면에 모통 로고 등장 ✨
+  </p>
+</div>
+
+<button class="dl-all" onclick="downloadAll()">⬇ 전체 한꺼번에 다운로드 (3개 PNG)</button>
+
+<div class="img-row">
+
+  <div class="img-card">
+    <h3>📤 카톡 공유 미리보기</h3>
+    <div class="subtitle">og-image.png · 1200 × 630</div>
+    <canvas id="canvas-og" width="1200" height="630"></canvas>
+    <button class="dl-btn" onclick="downloadCanvas('canvas-og','og-image.png')">⬇ 다운로드</button>
+  </div>
+
+  <div class="img-card">
+    <h3>📱 iOS 홈 화면</h3>
+    <div class="subtitle">apple-touch-icon.png · 512 × 512</div>
+    <canvas id="canvas-icon" width="512" height="512"></canvas>
+    <button class="dl-btn" onclick="downloadCanvas('canvas-icon','apple-touch-icon.png')">⬇ 다운로드</button>
+  </div>
+
+  <div class="img-card">
+    <h3>🤖 안드로이드 일반</h3>
+    <div class="subtitle">icon-192.png · 192 × 192</div>
+    <canvas id="canvas-192" width="192" height="192"></canvas>
+    <button class="dl-btn" onclick="downloadCanvas('canvas-192','icon-192.png')">⬇ 다운로드</button>
+  </div>
+
+  <div class="img-card">
+    <h3>🎭 안드로이드 마스크</h3>
+    <div class="subtitle">icon-maskable.png · 512 × 512 (중앙 80%만 사용)</div>
+    <canvas id="canvas-maskable" width="512" height="512"></canvas>
+    <button class="dl-btn" onclick="downloadCanvas('canvas-maskable','icon-maskable.png')">⬇ 다운로드</button>
+  </div>
+
+  <div class="img-card">
+    <h3>🔖 브라우저 탭 파비콘</h3>
+    <div class="subtitle">favicon.png · 64 × 64</div>
+    <canvas id="canvas-fav" width="64" height="64" style="image-rendering:pixelated"></canvas>
+    <button class="dl-btn" onclick="downloadCanvas('canvas-fav','favicon.png')">⬇ 다운로드</button>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+// ════════════════════════════════════════
+// Logo A: 4 circles + gradient shoulder
+// ════════════════════════════════════════
+function drawLogoA(ctx, cx, cy, scale){
+  const headSize = 60 * scale;
+  const positions = [
+    { dx:-180*scale, dy:0,    color:'#FF7A59', size:headSize     },
+    { dx: -65*scale, dy:-25*scale, color:'#FFA37A', size:headSize*1.08 },
+    { dx:  65*scale, dy:-25*scale, color:'#FFD166', size:headSize*1.08 },
+    { dx: 180*scale, dy:0,    color:'#2B2D42', size:headSize     },
+  ];
+  // Shoulder curve
+  ctx.beginPath();
+  const grad = ctx.createLinearGradient(cx-200*scale, 0, cx+200*scale, 0);
+  grad.addColorStop(0, '#FF7A59');
+  grad.addColorStop(1, '#FFD166');
+  ctx.strokeStyle = grad;
+  ctx.lineWidth = 42 * scale;
+  ctx.lineCap = 'round';
+  ctx.moveTo(cx-220*scale, cy + 55*scale);
+  ctx.quadraticCurveTo(cx, cy + 5*scale, cx+220*scale, cy + 55*scale);
+  ctx.stroke();
+
+  // Heads
+  positions.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(cx + p.dx, cy + p.dy, p.size, 0, Math.PI*2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+  });
+}
+
+// White version of Logo A (for icons on gradient bg)
+function drawLogoAWhite(ctx, cx, cy, scale){
+  const headSize = 60 * scale;
+  const positions = [
+    { dx:-180*scale, dy:0,    size:headSize     },
+    { dx: -65*scale, dy:-25*scale, size:headSize*1.08 },
+    { dx:  65*scale, dy:-25*scale, size:headSize*1.08 },
+    { dx: 180*scale, dy:0,    size:headSize     },
+  ];
+  // Shoulder
+  ctx.beginPath();
+  ctx.strokeStyle = 'rgba(255,255,255,.95)';
+  ctx.lineWidth = 42 * scale;
+  ctx.lineCap = 'round';
+  ctx.moveTo(cx-220*scale, cy + 55*scale);
+  ctx.quadraticCurveTo(cx, cy + 5*scale, cx+220*scale, cy + 55*scale);
+  ctx.stroke();
+  // Heads with varying opacity for depth
+  const alphas = [1, 0.92, 0.82, 0.72];
+  positions.forEach((p, i) => {
+    ctx.beginPath();
+    ctx.arc(cx + p.dx, cy + p.dy, p.size, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(255,255,255,${alphas[i]})`;
+    ctx.fill();
+  });
+}
+
+// ────────────────────────────────────
+// 1. og-image (1200x630) — 카톡 미리보기
+// ────────────────────────────────────
+function drawOG(){
+  const c = document.getElementById('canvas-og');
+  const ctx = c.getContext('2d');
+  const W = 1200, H = 630;
+
+  // 배경 (따뜻한 흰색)
+  ctx.fillStyle = '#FFF8F5';
+  ctx.fillRect(0, 0, W, H);
+
+  // 좌측 상단 부드러운 코랄 글로우 (장식)
+  const glow = ctx.createRadialGradient(0, 0, 50, 0, 0, 600);
+  glow.addColorStop(0, 'rgba(255,209,102,.25)');
+  glow.addColorStop(1, 'rgba(255,209,102,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  // 우측 하단 코랄 글로우
+  const glow2 = ctx.createRadialGradient(W, H, 50, W, H, 600);
+  glow2.addColorStop(0, 'rgba(255,122,89,.18)');
+  glow2.addColorStop(1, 'rgba(255,122,89,0)');
+  ctx.fillStyle = glow2;
+  ctx.fillRect(0, 0, W, H);
+
+  // 로고
+  drawLogoA(ctx, W/2, 220, 1);
+
+  // 워드마크 "모통"
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 140px Pretendard, sans-serif';
+  const tg = ctx.createLinearGradient(W/2-150, 0, W/2+150, 0);
+  tg.addColorStop(0, '#FF7A59');
+  tg.addColorStop(1, '#FFD166');
+  ctx.fillStyle = tg;
+  ctx.fillText('모통', W/2, 410);
+
+  // 슬로건
+  ctx.font = '500 30px Pretendard, sans-serif';
+  ctx.fillStyle = '#6C757D';
+  ctx.fillText('모임의 모든 게 모통에', W/2, 490);
+
+  // 캡션 (필 한 줄)
+  ctx.font = '700 22px Pretendard, sans-serif';
+  ctx.fillStyle = '#FF7A59';
+  ctx.fillText('동호회 회비·회칙·정모·인계 — 한 손으로', W/2, 540);
+
+  // 아래 작은 점선 장식
+  ctx.fillStyle = 'rgba(255,122,89,.4)';
+  for(let i=0;i<3;i++){
+    ctx.beginPath();
+    ctx.arc(W/2 - 14 + i*14, 580, 3, 0, Math.PI*2);
+    ctx.fill();
+  }
+}
+
+// ────────────────────────────────────
+// 공통: og-image 톤 배경 (따뜻한 흰색 + 양 코너 부드러운 글로우)
+// ────────────────────────────────────
+function drawWarmBackground(ctx, W, H){
+  ctx.fillStyle = '#FFF8F5';
+  ctx.fillRect(0, 0, W, H);
+  // 좌상단 머스타드 글로우
+  const g1 = ctx.createRadialGradient(W*0.08, H*0.08, W*0.05, W*0.08, H*0.08, W*0.95);
+  g1.addColorStop(0, 'rgba(255,209,102,.45)');
+  g1.addColorStop(1, 'rgba(255,209,102,0)');
+  ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+  // 우하단 코랄 글로우
+  const g2 = ctx.createRadialGradient(W*0.92, H*0.92, W*0.05, W*0.92, H*0.92, W*0.95);
+  g2.addColorStop(0, 'rgba(255,122,89,.4)');
+  g2.addColorStop(1, 'rgba(255,122,89,0)');
+  ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+}
+
+// ────────────────────────────────────
+// 2. apple-touch-icon (512x512) — iOS 홈 아이콘
+// ────────────────────────────────────
+function drawIcon(){
+  const c = document.getElementById('canvas-icon');
+  const ctx = c.getContext('2d');
+  const S = 512;
+  drawWarmBackground(ctx, S, S);
+  // 컬러 로고 (가운데 정렬), 글자 없음
+  drawLogoA(ctx, S/2, S/2, 1.05);
+}
+
+// ────────────────────────────────────
+// 2-2. icon-192 (192x192) — 안드로이드 일반 PWA 아이콘
+// ────────────────────────────────────
+function drawIcon192(){
+  const c = document.getElementById('canvas-192');
+  const ctx = c.getContext('2d');
+  const S = 192;
+  drawWarmBackground(ctx, S, S);
+  drawLogoA(ctx, S/2, S/2, 0.4);
+}
+
+// ────────────────────────────────────
+// 2-3. icon-maskable (512x512) — 안전 영역(중앙 80%) 안에만 그리기
+// ────────────────────────────────────
+function drawMaskable(){
+  const c = document.getElementById('canvas-maskable');
+  const ctx = c.getContext('2d');
+  const S = 512;
+  drawWarmBackground(ctx, S, S);
+  // 안전 영역에 더 작게
+  drawLogoA(ctx, S/2, S/2, 0.78);
+}
+
+// ────────────────────────────────────
+// 3. favicon (64x64) — 브라우저 탭 (따뜻한 흰색 톤, 단순 4동그라미)
+// ────────────────────────────────────
+function drawFavicon(){
+  const c = document.getElementById('canvas-fav');
+  const ctx = c.getContext('2d');
+  const S = 64;
+  // 따뜻한 흰색 배경 (원형)
+  ctx.fillStyle = '#FFF8F5';
+  ctx.beginPath(); ctx.arc(S/2, S/2, S/2, 0, Math.PI*2); ctx.fill();
+  // 부드러운 글로우
+  const g = ctx.createRadialGradient(S*0.7, S*0.7, 4, S*0.7, S*0.7, S*0.8);
+  g.addColorStop(0, 'rgba(255,122,89,.45)');
+  g.addColorStop(1, 'rgba(255,122,89,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+  // 어깨 라인 (그라데이션)
+  const shoulder = ctx.createLinearGradient(8, 0, 56, 0);
+  shoulder.addColorStop(0, '#FF7A59');
+  shoulder.addColorStop(1, '#FFD166');
+  ctx.strokeStyle = shoulder; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(12, 42); ctx.quadraticCurveTo(32, 32, 52, 42);
+  ctx.stroke();
+  // 머리 4개 (작게, 색별)
+  const heads = [
+    {x:14, y:30, c:'#FF7A59', r:7},
+    {x:26, y:26, c:'#FFA37A', r:7.5},
+    {x:38, y:26, c:'#FFD166', r:7.5},
+    {x:50, y:30, c:'#2B2D42', r:7}
+  ];
+  heads.forEach(h => {
+    ctx.fillStyle = h.c;
+    ctx.beginPath(); ctx.arc(h.x, h.y, h.r, 0, Math.PI*2); ctx.fill();
+  });
+}
+
+// ────────────────────────────────────
+// 다운로드 헬퍼
+// ────────────────────────────────────
+function downloadCanvas(canvasId, filename){
+  const c = document.getElementById(canvasId);
+  c.toBlob(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  }, 'image/png');
+}
+
+function downloadAll(){
+  downloadCanvas('canvas-og', 'og-image.png');
+  setTimeout(()=>downloadCanvas('canvas-icon', 'apple-touch-icon.png'), 300);
+  setTimeout(()=>downloadCanvas('canvas-192', 'icon-192.png'), 600);
+  setTimeout(()=>downloadCanvas('canvas-maskable', 'icon-maskable.png'), 900);
+  setTimeout(()=>downloadCanvas('canvas-fav', 'favicon.png'), 1200);
+}
+
+// ────────────────────────────────────
+// 그리기 — 폰트 로딩 후
+// ────────────────────────────────────
+function drawAll(){
+  drawOG();
+  drawIcon();
+  drawIcon192();
+  drawMaskable();
+  drawFavicon();
+}
+
+// 폰트가 로드 안 됐을 때를 대비해 0.5초 후에도 한 번 더 그림
+window.addEventListener('load', () => {
+  drawAll();
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(drawAll);
+  }
+  setTimeout(drawAll, 800);
+});
+</script>
+</body>
+</html>

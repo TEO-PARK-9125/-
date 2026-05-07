@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="shoulder" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#FF7A59"/>
+      <stop offset="100%" stop-color="#FFD166"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.08" cy="0.08" r="0.95">
+      <stop offset="0%" stop-color="#FFD166" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFD166" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.92" cy="0.92" r="0.95">
+      <stop offset="0%" stop-color="#FF7A59" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#FF7A59" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- 따뜻한 흰색 배경 + 양 코너 글로우 -->
+  <rect x="0" y="0" width="512" height="512" rx="112" ry="112" fill="#FFF8F5"/>
+  <rect x="0" y="0" width="512" height="512" rx="112" ry="112" fill="url(#glow1)"/>
+  <rect x="0" y="0" width="512" height="512" rx="112" ry="112" fill="url(#glow2)"/>
+
+  <!-- 어깨동무 곡선 (그라데이션) -->
+  <path d="M 76 311 Q 256 257 436 311"
+        stroke="url(#shoulder)" stroke-width="44"
+        stroke-linecap="round" fill="none"/>
+
+  <!-- 머리 4개 (컬러) -->
+  <circle cx="96" cy="237" r="63" fill="#FF7A59"/>
+  <circle cx="216" cy="211" r="68" fill="#FFA37A"/>
+  <circle cx="316" cy="211" r="68" fill="#FFD166"/>
+  <circle cx="436" cy="237" r="63" fill="#2B2D42"/>
+</svg>
